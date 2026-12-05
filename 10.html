@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معرض المعلومات المصورة</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tajawal / Cairo Font for Clean Arabic Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS Variables for easy color customization -->
+    <style>
+        /* 
+            =========================================================
+            قائمة الألوان - يمكنك تعديل الألوان بسهولة من هنا:
+            =========================================================
+        */
+        :root {
+            --bg-color: #f0eece;            /* لون خلفية الموقع الأساسية */
+            --header-bg: #725f41;           /* لون الهيدر (رأس الصفحة) */
+            --header-text: #f1ead7;         /* لون نص الهيدر */
+            --card-bg: #f0eece;             /* لون خلفية الكارت */
+            --card-border: #725f41;         /* لون إطار البطاقة */
+            --card-text-title: #2e231a;     /* لون عنوان النص فوق الصورة */
+            --card-text-desc: #4c3c27;      /* لون الوصف تحت العنوان */
+            --accent-color: #f1ead7;        /* اللون المميز لتفاصيل التصميم */
+            --text-main: #4c3c27;           /* لون النص الرئيسي للبطاقات */
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* تأثير حركة البطاقات عند التحويم */
+        .card-container {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+        }
+        
+        .card-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.15);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- 1. Header (رأس الصفحة) -->
+    <header class="shadow-md sticky top-0 z-50 transition-colors" style="background-color: var(--header-bg); color: var(--header-text);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-3 space-x-reverse">
+                <div class="w-10 h-10 rounded-xl flex items-center justify-center font-bold text-xl shadow-inner" style="background-color: var(--accent-color); color: white;">
+                ق
+                </div>
+                <h1 class="text-2xl font-bold tracking-wide">الرقية الشرعية</h1>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        
+        <!-- 2. Grid displaying 10 Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+
+            <!-- Card 1 -->
+            <div class="card-container rounded-2xl overflow-hidden shadow-sm flex flex-col h-full p-4">
+                <!-- Text Area (Above the image) -->
+                <div class="mb-3 text-right">
+                    <span class="text-xs font-semibold px-2 py-0.5 rounded bg-blue-100 text-blue-700 inline-block mb-1">الترتيب 1</span>
+                    <h3 class="text-lg font-bold leading-tight" style="color: var(--card-text-title);">أقرأه 7 مرات</h3>
+                </div>
+                <!-- Image Area -->
+                <div class="relative aspect-video sm:aspect-square overflow-hidden rounded-xl mt-auto">
+                    <img src="https://drive.google.com/drive/folders/1tgfvJw1SitilX2rTr2Cg585JphHljlI3?dmr=1&ec=wgc-drive-%5Bmodule%5D-goto" 
+                         alt="صورة 1" 
+                         class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                         onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=صورة+1'">
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card-container rounded-2xl overflow-hidden shadow-sm flex flex-col h-full p-4">
+                <div class="mb-3 text-right">
+                    <span class="text-xs font-semibold px-2 py-0.5 rounded bg-blue-100 text-blue-700 inline-block mb-1">الترتيب 2</span>
+                    <h3 class="text-lg font-bold leading-tight" style="color: var(--card-text-title);">عنوان الصورة الثانية</h3>
+                    <p class="text-xs mt-1" style="color: var(--card-text-desc);">معلومات إضافية يمكنك تخصيصها بسهولة.</p>
+                </div>
+                <div class="relative aspect-video sm:aspect-square overflow-hidden rounded-xl mt-auto">
+                    <img src="https://images.unsplash.com/photo-1511884642898-4c92249e20b6?w=600&auto=format&fit=crop&q=80" 
+                         alt="صورة 2" 
+                         class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                         onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=صورة+2'">
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card-container rounded-2xl overflow-hidden shadow-sm flex flex-col h-full p-4">
+                <div class="mb-3 text-right">
+                    <span class="text-xs font-semibold px-2 py-0.5 rounded bg-blue-100 text-blue-700 inline-block mb-1">الترتيب 3</span>
+                    <h3 class="text-lg font-bold leading-tight" style="color: var(--card-text-title);">عنوان الصورة الثالثة</h3>
+                    <p class="text-xs mt-1" style="color: var(--card-text-desc);">طبيعة ساحرة ومعلومات ثابتة توضح التفاصيل.</p>
+                </div>
+                <div class="relative aspect-video sm:aspect-square overflow-hidden rounded-xl mt-auto">
+                    <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600&auto=format&fit=crop&q=80" 
+                         alt="صورة 3" 
+                         class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                         onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=صورة+3'">
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="card-container rounded-2xl overflow-hidden shadow-sm flex flex-col h-full p-4">
+                <div class="mb-3 text-right">
+                    <span class="text-xs font-semibold px-2 py-0.5 rounded bg-blue-100 text-blue-700 inline-block mb-1">الترتيب 4</span>
+                    <h3 class="text-lg font-bold leading-tight" style="color: var(--card-text-title);">عنوان الصورة الرابعة</h3>
+                    <p class="text-xs mt-1" style="color: var(--card-text-desc);">النص يظهر بشكل واضح ومرتب داخل الإطار.</p>
+                </div>
+                <div class="relative aspect-video sm:aspect-square overflow-hidden rounded-xl mt-auto">
+                    <img src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?w=600&auto=format&fit=crop&q=80" 
+                         alt="صورة 4" 
+                         class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                         onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=صورة+4'">
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="card-container rounded-2xl overflow-hidden shadow-sm flex flex-col h-full p-4">
+                <div class="mb-3 text-right">
+                    <span class="text-xs font-semibold px-2 py-0.5 rounded bg-blue-100 text-blue-700 inline-block mb-1">الترتيب 5</span>
+                    <h3 class="text-lg font-bold leading-tight" style="color: var(--card-text-title);">عنوان الصورة الخامسة</h3>
+                    <p class="text-xs mt-1" style="color: var(--card-text-desc);">كتابة أي تفاصيل تتناسب مع محتوى الصورة.</p>
+                </div>
+                <div class="relative aspect-video sm:aspect-square overflow-hidden rounded-xl mt-auto">
+                    <img src="https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=600&auto=format&fit=crop&q=80" 
+                         alt="صورة 5" 
+                         class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                         onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=صورة+5'">
+                </div>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="card-container rounded-2xl overflow-hidden shadow-sm flex flex-col h-full p-4">
+                <div class="mb-3 text-right">
+                    <span class="text-xs font-semibold px-2 py-0.5 rounded bg-blue-100 text-blue-700 inline-block mb-1">الترتيب 6</span>
+                    <h3 class="text-lg font-bold leading-tight" style="color: var(--card-text-title);">عنوان الصورة السادسة</h3>
+                    <p class="text-xs mt-1" style="color: var(--card-text-desc);">تصميم متناسق يتكيف تلقائياً مع الشاشات.</p>
+                </div>
+                <div class="relative aspect-video sm:aspect-square overflow-hidden rounded-xl mt-auto">
+                    <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=600&auto=format&fit=crop&q=80" 
+                         alt="صورة 6" 
+                         class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                         onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=صورة+6'">
+                </div>
+            </div>
+
+            <!-- Card 7 -->
+            <div class="card-container rounded-2xl overflow-hidden shadow-sm flex flex-col h-full p-4">
+                <div class="mb-3 text-right">
+                    <span class="text-xs font-semibold px-2 py-0.5 rounded bg-blue-100 text-blue-700 inline-block mb-1">الترتيب 7</span>
+                    <h3 class="text-lg font-bold leading-tight" style="color: var(--card-text-title);">عنوان الصورة السابعة</h3>
+                    <p class="text-xs mt-1" style="color: var(--card-text-desc);">مساحة إضافية لوصف الخدمات أو الأفكار.</p>
+                </div>
+                <div class="relative aspect-video sm:aspect-square overflow-hidden rounded-xl mt-auto">
+                    <img src="https://images.unsplash.com/photo-1472214103451-9374bd1c798e?w=600&auto=format&fit=crop&q=80" 
+                         alt="صورة 7" 
+                         class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                         onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=صورة+7'">
+                </div>
+            </div>
+
+            <!-- Card 8 -->
+            <div class="card-container rounded-2xl overflow-hidden shadow-sm flex flex-col h-full p-4">
+                <div class="mb-3 text-right">
+                    <span class="text-xs font-semibold px-2 py-0.5 rounded bg-blue-100 text-blue-700 inline-block mb-1">الترتيب 8</span>
+                    <h3 class="text-lg font-bold leading-tight" style="color: var(--card-text-title);">عنوان الصورة الثامنة</h3>
+                    <p class="text-xs mt-1" style="color: var(--card-text-desc);">تأثيرات حركة سلسة عند التمرير.</p>
+                </div>
+                <div class="relative aspect-video sm:aspect-square overflow-hidden rounded-xl mt-auto">
+                    <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=600&auto=format&fit=crop&q=80" 
+                         alt="صورة 8" 
+                         class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                         onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=صورة+8'">
+                </div>
+            </div>
+
+            <!-- Card 9 -->
+            <div class="card-container rounded-2xl overflow-hidden shadow-sm flex flex-col h-full p-4">
+                <div class="mb-3 text-right">
+                    <span class="text-xs font-semibold px-2 py-0.5 rounded bg-blue-100 text-blue-700 inline-block mb-1">الترتيب 9</span>
+                    <h3 class="text-lg font-bold leading-tight" style="color: var(--card-text-title);">عنوان الصورة التاسعة</h3>
+                    <p class="text-xs mt-1" style="color: var(--card-text-desc);">عرض متناسق وجذاب للمعلومات الثابتة.</p>
+                </div>
+                <div class="relative aspect-video sm:aspect-square overflow-hidden rounded-xl mt-auto">
+                    <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600&auto=format&fit=crop&q=80" 
+                         alt="صورة 9" 
+                         class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                         onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=صورة+9'">
+                </div>
+            </div>
+
+            <!-- Card 10 -->
+            <div class="card-container rounded-2xl overflow-hidden shadow-sm flex flex-col h-full p-4">
+                <div class="mb-3 text-right">
+                    <span class="text-xs font-semibold px-2 py-0.5 rounded bg-blue-100 text-blue-700 inline-block mb-1">الترتيب 10</span>
+                    <h3 class="text-lg font-bold leading-tight" style="color: var(--card-text-title);">عنوان الصورة العاشرة</h3>
+                    <p class="text-xs mt-1" style="color: var(--card-text-desc);">نهاية القائمة المصورة بتصميم عصري.</p>
+                </div>
+                <div class="relative aspect-video sm:aspect-square overflow-hidden rounded-xl mt-auto">
+                    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&auto=format&fit=crop&q=80" 
+                         alt="صورة 10" 
+                         class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                         onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=صورة+10'">
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-auto border-t border-slate-200 py-6 text-center text-sm text-slate-500 bg-white">
+        <p>© جميع الحقوق محفوظة - موقع عرض المعلومات الثابتة</p>
+    </footer>
+
+</body>
+</html>
